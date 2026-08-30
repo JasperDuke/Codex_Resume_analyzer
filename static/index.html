@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header"><a class="brand" href="/"><span class="brand-mark">RA</span><span>Resume Analyzer</span></a><button class="config-button" id="configButton"><span class="config-dot" id="configDot"></span><span id="configLabel">Configuration</span><span class="status-pill" id="configStatus">Not configured</span></button></header>
+  <main class="shell">
+    <section class="hero"><p class="eyebrow">Career clarity, instantly</p><h1>See how your resume<br><em>meets the moment.</em></h1><p class="hero-copy">Upload your resume, add a job description, and get a thoughtful match analysis powered by your Atenxion agent.</p></section>
+    <section class="workspace-card" id="inputView">
+      <div class="step-heading"><div><span class="step-number">01</span><h2>Share your materials</h2></div><span class="required-label">All fields required</span></div>
+      <div class="upload-zone" id="dropZone"><input id="fileInput" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden /><div class="upload-icon">↑</div><div class="upload-copy"><strong id="uploadTitle">Upload your resume</strong><span id="uploadSubtitle">Drag & drop your PDF or DOCX here, or <button class="inline-button" id="browseButton" type="button">browse files</button></span><small>PDF or DOCX · Max 10 MB</small></div><div class="upload-file" id="uploadFile" hidden></div></div>
+      <div class="field"><label for="jobDescription">Job Description</label><textarea id="jobDescription" rows="7" placeholder="Paste the job description here..."></textarea><p class="field-hint">For example: “We are looking for a Python Developer with 3+ years of experience building backend services using Python, FastAPI, PostgreSQL and Docker.”</p></div>
+      <div class="form-footer"><p class="form-error" id="formError" role="alert"></p><button class="primary-button" id="analyzeButton" disabled>Analyze Resume <span>→</span></button></div>
+    </section>
+    <section class="analysis-card" id="analyzingView" hidden><div class="loader-ring"></div><p class="eyebrow">Your analysis is in progress</p><h2>Analyzing your resume</h2><p>We’re comparing your resume against the job description.<br>This may take a minute or two.</p><div class="analyzing-label"><span class="pulse"></span>Analyzing...</div></section>
+    <section class="result-card" id="resultView" hidden></section>
+  </main>
+  <dialog id="configDialog"><form method="dialog" id="configForm"><div class="dialog-header"><div><p class="eyebrow">Connection</p><h2>Configuration</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><p class="dialog-copy">Connect your workspace to the Atenxion backend that should process your analyses.</p><label for="atenxionUrl">Atenxion Backend URL</label><input id="atenxionUrl" type="url" placeholder="https://backend.atenxion.ai" autocomplete="url" required /><label for="atenxionToken">Atenxion Token</label><div class="password-field"><input id="atenxionToken" type="password" placeholder="eyJhbGciOiJIUzI1NiIs..." autocomplete="off" required /><button type="button" id="toggleToken">Show</button></div><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" value="default">Save Configuration</button></div></form></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: resume-analyzer
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: PUBLIC_FILE_BASE
+        sync: false
+    disk:
+      name: resume-analyzer-data
+      mountPath: /app/data
+      sizeGB: 1

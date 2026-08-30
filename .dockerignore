@@ -1,0 +1,8 @@
+.git
+.gitignore
+.codex
+.agents
+__pycache__
+data
+*.pyc
+README.md
